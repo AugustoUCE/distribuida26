@@ -45,7 +45,12 @@ dependencies {
 // Cliente Vert.x para Consul + Mutiny
     //implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+//flyway
+    implementation("io.quarkus:quarkus-flyway")
+    implementation("org.flywaydb:flyway-database-postgresql")
 
+//docker
+    implementation("io.quarkus:quarkus-container-image-docker")
 
 
 

@@ -49,6 +49,9 @@ dependencies {
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
 
 
+    //docker
+    implementation("io.quarkus:quarkus-container-image-docker")
+
 }
 
 tasks.withType<JavaCompile> {
