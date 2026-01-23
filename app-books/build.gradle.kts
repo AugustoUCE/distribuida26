@@ -51,6 +51,8 @@ dependencies {
 
     //docker
     implementation("io.quarkus:quarkus-container-image-docker")
+    //reciliencia
+    implementation("io.quarkus:quarkus-smallrye-fault-tolerance")
 
 }
 

@@ -13,6 +13,7 @@ import org.eclipse.microprofile.config.ConfigProvider;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -27,6 +28,7 @@ public class AuthorRest {
     @ConfigProperty(name="quarkus.http.port")
     private Integer httpPort;
 
+    AtomicInteger index = new AtomicInteger(0);
 
     @GET
     public List<Author> findAll() {
