@@ -40,6 +40,8 @@ dependencies {
 	implementation("org.springframework.cloud:spring-cloud-starter-consul-discovery")
 
 	runtimeOnly("org.postgresql:postgresql")
+
+
 }
 dependencyManagement {
 	imports {
