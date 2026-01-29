@@ -1,10 +1,21 @@
 server:
   port: 9090
 spring:
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/distribuida
+  #   password: postgres
+  #   username: postgres
+  #   driver-class-name: org.postgresql.Driver
+  # jpa:
+  #   hibernate:
+  #     ddl-auto: create-drop
+  #   show-sql: true
   ai:
     openai:
-      api-key: YOUR_OPEN
-      base-url: http://localhost:8080
+      api-key: ollama
+      base-url: http://localhost:11434
+#      base-url: http://host.docker.internal:11434
+
       chat:
         options:
-            model: llama-3.1-1B-instruct-q8_0.gguf
+            model: llama2

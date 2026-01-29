@@ -57,6 +57,10 @@ dependencies {
     implementation("io.quarkus:quarkus-rest-jackson")
 
 
+    //microfile health
+    implementation("io.quarkus:quarkus-smallrye-health")
+
+
 
 }
 

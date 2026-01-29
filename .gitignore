@@ -102,3 +102,5 @@ logs/
 .idea_modules/
 .gradle/
 out/
+
+*.gguf
