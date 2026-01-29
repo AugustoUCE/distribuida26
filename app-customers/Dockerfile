@@ -1,15 +1,10 @@
-#docker build -f src/main/docker/Dockerfile -t app-customers .
-#docker build -f src/main/docker/Dockerfile -t augustouce/app-customers .
-#docker push augustouce/app-customers
+FROM gradle:9.2.1-jdk21 AS build
+WORKDIR /app
+COPY . .
+RUN gradle bootJar --no-daemon
 
 FROM eclipse-temurin:21.0.9_10-jre-alpine-3.23
-ENV LANGUAGE='en_US:en'
-
-RUN mkdir /app
 WORKDIR /app
-
-COPY build/lib/app-customers.jar app.jar
-
-#
-CMD ["java", "-jar", "app.jar"]
-
+COPY --from=build /app/build/libs/*.jar app.jar
+EXPOSE 8090
+ENTRYPOINT ["java", "-jar", "app.jar"]
