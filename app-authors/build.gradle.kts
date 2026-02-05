@@ -59,7 +59,8 @@ dependencies {
 
     //microfile health
     implementation("io.quarkus:quarkus-smallrye-health")
-
+    //kubernet
+    implementation("io.quarkus:quarkus-kubernetes")
 
 
 }
