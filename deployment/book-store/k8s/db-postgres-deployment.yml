@@ -1,4 +1,4 @@
-# YAML
+# postgres-deployment.yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -27,7 +27,7 @@ spec:
       containers:
         - name: postgres
           image: postgres:17.7-alpine3.23
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent  # Cambiado de Always a IfNotPresent (más rápido)
           ports:
             - containerPort: 5432
           env:
@@ -37,9 +37,40 @@ spec:
               value: "postgres"
             - name: POSTGRES_DB
               value: "distribuida"
+            - name: PGDATA
+              value: "/var/lib/postgresql/data/pgdata"  # ⚠️ AGREGADO: evita problemas con lost+found
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
+          # ⚠️ AGREGADO: Health checks
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - pg_isready -U postgres
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - pg_isready -U postgres
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          # ⚠️ AGREGADO: Recursos
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
       volumes:
         - name: postgres-data
           persistentVolumeClaim:
