@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-react
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-react
+  template:
+    metadata:
+      labels:
+        app: frontend-react
+    spec:
+      containers:
+        - name: frontend-react
+
+          image: augustouce/app-react:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080  # ⭐ Cambiado de 80 a 8080
+              name: http
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080  # ⭐ Cambiado
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080  # ⭐ Cambiado
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+          # ⭐ NUEVO: Security context compatible con OpenShift
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-react
+spec:
+  type: ClusterIP
+  selector:
+    app: frontend-react
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080  # ⭐ Servicio escucha en 80, redirige a 8080 del pod
+      name: http
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: frontend-public
+spec:
+  to:
+    kind: Service
+    name: frontend-react
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
