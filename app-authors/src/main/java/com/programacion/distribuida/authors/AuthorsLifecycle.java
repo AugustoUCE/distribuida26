@@ -51,6 +51,7 @@ public class AuthorsLifecycle {
 
         serviceId= UUID.randomUUID().toString();
         var ipAddress= InetAddress.getLocalHost().getHostAddress();
+     // var urlcheck = String.format("http://%s:%d/q/health", ipAddress, appPort); //ocupar para no tener class PingRest
         var urlcheck =String.format("http://%s:%d/ping",ipAddress,appPort);
         var checkOptions = new CheckOptions()
                 .setHttp(urlcheck)
